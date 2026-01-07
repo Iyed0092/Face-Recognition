@@ -1,0 +1,26 @@
+project_name: "NeuroFace-ViT"
+
+data:
+  image_size: 224         # ViT requires 224x224 usually
+  batch_size: 32
+  num_workers: 4
+  emotions:               # The 7 standard classes
+    0: "Angry"
+    1: "Disgust"
+    2: "Fear"
+    3: "Happy"
+    4: "Sad"
+    5: "Surprise"
+    6: "Neutral"
+
+model:
+  name: "vit_base_patch16_224" # We use the Base ViT model
+  pretrained: true
+  learning_rate: 0.0001
+  dropout: 0.1
+
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  checkpoint_dir: "models/checkpoints"
+  onnx_model: "models/exported/neuroface.onnx"
